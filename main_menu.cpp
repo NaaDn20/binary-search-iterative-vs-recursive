@@ -101,7 +101,13 @@ void buatData(int n) {
 double ukurWaktu(int algo, int target, bool rataRata) {
     double terbaik = -1;
     for (int p = 0; p < PUTARAN; p++) {
-        int t = rataRata ? 0 : target;
+        int t;
+        if (rataRata) {
+            t = 0;
+        } else {
+            t = target;
+        }
+
         steady_clock::time_point mulai = steady_clock::now();
         for (int i = 0; i < REPETISI; i++) {
             if (rataRata) {
@@ -112,6 +118,7 @@ double ukurWaktu(int algo, int target, bool rataRata) {
             else cariRekursif(dataUrut, 0, dataUrut.size() - 1, t);
         }
         steady_clock::time_point selesai = steady_clock::now();
+
         double ns = (double)duration_cast<nanoseconds>(selesai - mulai).count() / REPETISI;
         if (terbaik < 0 || ns < terbaik) terbaik = ns;
     }
@@ -176,7 +183,9 @@ void menuPencarian() {
     else idx = cariRekursif(dataUrut, 0, dataUrut.size() - 1, target);
     double ns = ukurWaktu(algo, target, false);
 
-    cout << "\n  Algoritma : " << (algo == 1 ? "Binary Search Iteratif" : "Binary Search Rekursif") << endl;
+    if (algo == 1) cout << "\n  Algoritma : Binary Search Iteratif" << endl;
+    else cout << "\n  Algoritma : Binary Search Rekursif" << endl;
+
     cout << "  Input (n) : " << ukuranInput << endl;
     if (idx == -1) {
         cout << "  Hasil     : nilai akhir " << target << " TIDAK ditemukan." << endl;
