@@ -2,9 +2,9 @@ import csv
 import matplotlib.pyplot as plt
 
 NAMA_KASUS = {
-    1: ("Terbaik", "grafik_terbaik.png"),
-    2: ("Rata-rata", "grafik_rata_rata.png"),
-    3: ("Terburuk", "grafik_terburuk.png"),
+    1: ("Best", "grafik_best.png"),
+    2: ("Average", "grafik_average.png"),
+    3: ("Worst", "grafik_worst.png"),
 }
 
 
@@ -20,11 +20,10 @@ def baca_csv(nama_file):
 
 
 def buat_grafik(kasus, titik):
-    # Jika n yang sama diukur lebih dari sekali, pakai pengukuran terakhir
     unik = {}
     for n_, it_, rk_ in titik:
         unik[n_] = (n_, it_, rk_)
-    titik = sorted(unik.values())     # urutkan berdasarkan n
+    titik = sorted(unik.values())
     n = [t[0] for t in titik]
     iteratif = [t[1] for t in titik]
     rekursif = [t[2] for t in titik]
@@ -34,9 +33,8 @@ def buat_grafik(kasus, titik):
     plt.plot(n, iteratif, marker="o", label="Iteratif", color="blue")
     plt.plot(n, rekursif, marker="s", label="Rekursif", color="red")
     plt.title(f"Running Time Binary Search: Iteratif vs Rekursif\nKasus {nama}")
-    plt.xlabel("Ukuran input (n, skala logaritmik)")
+    plt.xlabel("Ukuran input (n)")
     plt.ylabel("Waktu per pencarian (nanodetik)")
-    plt.xscale("log")                 # O(log n) tampak sebagai garis lurus
     plt.grid(True, linestyle="--", alpha=0.6)
     plt.legend()
     plt.tight_layout()
@@ -50,7 +48,7 @@ if __name__ == "__main__":
         semua = baca_csv("hasil_running_time.csv")
     except FileNotFoundError:
         print("ERROR: hasil_running_time.csv tidak ditemukan.")
-        print("Jalankan aplikasi C++ dulu (menu 4 atau 5) agar file hasil terbentuk.")
+        print("Jalankan aplikasi C++ dulu (menu 3) agar file hasil terbentuk.")
         raise SystemExit(1)
 
     ada = False
