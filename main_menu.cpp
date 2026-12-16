@@ -143,9 +143,9 @@ void catatHasil(int kasus, int n, double it, double rk) {
 }
 
 string namaKasus(int k) {
-    if (k == 1) return "Terbaik";
-    if (k == 2) return "Rata-rata";
-    return "Terburuk";
+    if (k == 1) return "Best Case";
+    if (k == 2) return "Average Case";
+    return "Worst Case";
 }
 
 void menuAturInput() {
@@ -208,7 +208,7 @@ void ujiKasus(int kasus) {
     catatHasil(kasus, ukuranInput, it, rk);
 
     cout << "  ";
-    cout.width(10); cout << namaKasus(kasus);
+    cout.width(13); cout << namaKasus(kasus);
     cout << " | Iteratif ";
     cout.width(8); cout << it;
     cout << " ns | Rekursif ";
@@ -219,9 +219,9 @@ void ujiKasus(int kasus) {
 void menuUjiRunningTime() {
     int pilih;
     cout << "\n  Uji running time untuk n = " << ukuranInput << endl;
-    cout << "    1. Terbaik   (nilai tepat di tengah data)" << endl;
-    cout << "    2. Rata-rata (nilai 0-100 dicari bergantian)" << endl;
-    cout << "    3. Terburuk  (nilai tidak ada di data)" << endl;
+    cout << "    1. Best Case    (nilai tepat di tengah data)" << endl;
+    cout << "    2. Average Case (nilai 0-100 dicari bergantian)" << endl;
+    cout << "    3. Worst Case   (nilai tidak ada di data)" << endl;
     cout << "    4. Ketiganya" << endl;
     cout << "  Pilihan (1-4): ";
     cin >> pilih;
@@ -246,17 +246,17 @@ void menuTabel() {
     }
     cout << "\n  ";
     cout.width(5); cout << "No";
-    cout.width(12); cout << "Kasus";
+    cout.width(15); cout << "Kasus";
     cout.width(10); cout << "n";
     cout.width(16); cout << "Iteratif (ns)";
     cout.width(16); cout << "Rekursif (ns)";
     cout << "Rek/Iter" << endl;
-    cout << "  " << string(71, '-') << endl;
+    cout << "  " << string(74, '-') << endl;
     for (size_t i = 0; i < hasil.size(); i++) {
         double rasio = hasil[i].iter > 0 ? hasil[i].rek / hasil[i].iter : 0;
         cout << "  ";
         cout.width(5); cout << i + 1;
-        cout.width(12); cout << namaKasus(hasil[i].kasus);
+        cout.width(15); cout << namaKasus(hasil[i].kasus);
         cout.width(10); cout << hasil[i].n;
         cout.width(16); cout << hasil[i].iter;
         cout.width(16); cout << hasil[i].rek;
@@ -291,7 +291,7 @@ int main() {
         cout << "  Input size (n) saat ini: " << ukuranInput << endl;
         cout << "  1. Atur input size" << endl;
         cout << "  2. Pencarian data (iteratif / rekursif + running time)" << endl;
-        cout << "  3. Uji running time (terbaik / rata-rata / terburuk)" << endl;
+        cout << "  3. Uji running time (best case / average case / worst case)" << endl;
         cout << "  4. Lihat tabel perbandingan" << endl;
         cout << "  0. Keluar" << endl;
         cout << "  Pilihan (0 - 4): ";

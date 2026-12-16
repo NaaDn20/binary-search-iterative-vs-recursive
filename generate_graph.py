@@ -2,9 +2,9 @@ import csv
 import matplotlib.pyplot as plt
 
 NAMA_KASUS = {
-    1: ("Terbaik", "grafik_terbaik.png"),
-    2: ("Rata-rata", "grafik_rata_rata.png"),
-    3: ("Terburuk", "grafik_terburuk.png"),
+    1: ("Best", "grafik_best.png"),
+    2: ("Average", "grafik_average.png"),
+    3: ("Worst", "grafik_worst.png"),
 }
 
 
