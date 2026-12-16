@@ -35,7 +35,7 @@ int ukuranInput = 1000;
 int cariIteratif(const vector<Siswa>& a, int target) {
     int kiri = 0, kanan = a.size() - 1;
     while (kiri <= kanan) {
-        int tengah = kiri + (kanan - kiri) / 2;
+        int tengah = (kiri + kanan) / 2;
         if (a[tengah].nilai == target) {
             return tengah;
         } else if (a[tengah].nilai < target) {
@@ -51,7 +51,7 @@ int cariRekursif(const vector<Siswa>& a, int kiri, int kanan, int target) {
     if (kiri > kanan) {
         return -1;
     }
-    int tengah = kiri + (kanan - kiri) / 2;
+    int tengah = (kiri + kanan) / 2;
     if (a[tengah].nilai == target) {
         return tengah;
     } else if (a[tengah].nilai < target) {
