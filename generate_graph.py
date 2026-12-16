@@ -1,14 +1,3 @@
-"""
-Membuat grafik running time Binary Search Iteratif vs Rekursif
-dari file hasil_running_time.csv (dibuat otomatis oleh main.cpp).
-
-Cara pakai:
-    pip install matplotlib
-    python generate_graph.py
-
-Output: grafik_terbaik.png, grafik_rata_rata.png, grafik_terburuk.png
-(hanya untuk kasus uji yang ada datanya)
-"""
 import csv
 import matplotlib.pyplot as plt
 
