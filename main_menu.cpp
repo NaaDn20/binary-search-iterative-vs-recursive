@@ -170,7 +170,6 @@ void menuPencarian() {
         cin >> algo;
     }
 
-    cout << "  Contoh nilai: 70 (mungkin ada), 101 (pasti tidak ada)." << endl;
     cout << "  Nilai akhir yang dicari (0 - 1000): ";
     cin >> target;
     while (target < 0 || target > 1000) {
