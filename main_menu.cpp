@@ -293,7 +293,7 @@ int main() {
             cin >> pilih;
         }
 
-        if (pilih == 0) break;
+         if (pilih == 0) break;
         else if (pilih == 1) menuAturInput();
         else if (pilih == 2) menuPencarian();
         else if (pilih == 3) menuUjiRunningTime();
