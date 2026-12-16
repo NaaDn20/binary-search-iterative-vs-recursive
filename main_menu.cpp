@@ -36,19 +36,29 @@ int cariIteratif(const vector<Siswa>& a, int target) {
     int kiri = 0, kanan = a.size() - 1;
     while (kiri <= kanan) {
         int tengah = kiri + (kanan - kiri) / 2;
-        if (a[tengah].nilai == target) return tengah;
-        else if (a[tengah].nilai < target) kiri = tengah + 1;
-        else kanan = tengah - 1;
+        if (a[tengah].nilai == target) {
+            return tengah;
+        } else if (a[tengah].nilai < target) {
+            kiri = tengah + 1;
+        } else {
+            kanan = tengah - 1;
+        }
     }
     return -1;
 }
 
 int cariRekursif(const vector<Siswa>& a, int kiri, int kanan, int target) {
-    if (kiri > kanan) return -1;
+    if (kiri > kanan) {
+        return -1;
+    }
     int tengah = kiri + (kanan - kiri) / 2;
-    if (a[tengah].nilai == target) return tengah;
-    else if (a[tengah].nilai < target) return cariRekursif(a, tengah + 1, kanan, target);
-    else return cariRekursif(a, kiri, tengah - 1, target);
+    if (a[tengah].nilai == target) {
+        return tengah;
+    } else if (a[tengah].nilai < target) {
+        return cariRekursif(a, tengah + 1, kanan, target);
+    } else {
+        return cariRekursif(a, kiri, tengah - 1, target);
+    }
 }
 
 void muatDataset() {
@@ -112,15 +122,22 @@ double ukurWaktu(int algo, int target, bool rataRata) {
         for (int i = 0; i < REPETISI; i++) {
             if (rataRata) {
                 t++;
-                if (t > 100) t = 0;
+                if (t > 100) {
+                    t = 0;
+                }
             }
-            if (algo == 1) cariIteratif(dataUrut, t);
-            else cariRekursif(dataUrut, 0, dataUrut.size() - 1, t);
+            if (algo == 1) {
+                cariIteratif(dataUrut, t);
+            } else {
+                cariRekursif(dataUrut, 0, dataUrut.size() - 1, t);
+            }
         }
         steady_clock::time_point selesai = steady_clock::now();
 
         double ns = (double)duration_cast<nanoseconds>(selesai - mulai).count() / REPETISI;
-        if (terbaik < 0 || ns < terbaik) terbaik = ns;
+        if (terbaik < 0 || ns < terbaik) {
+            terbaik = ns;
+        }
     }
     return terbaik;
 }
@@ -178,12 +195,18 @@ void menuPencarian() {
     }
 
     int idx;
-    if (algo == 1) idx = cariIteratif(dataUrut, target);
-    else idx = cariRekursif(dataUrut, 0, dataUrut.size() - 1, target);
+    if (algo == 1) {
+        idx = cariIteratif(dataUrut, target);
+    } else {
+        idx = cariRekursif(dataUrut, 0, dataUrut.size() - 1, target);
+    }
     double ns = ukurWaktu(algo, target, false);
 
-    if (algo == 1) cout << "\n  Algoritma : Binary Search Iteratif" << endl;
-    else cout << "\n  Algoritma : Binary Search Rekursif" << endl;
+    if (algo == 1) {
+        cout << "\n  Algoritma : Binary Search Iteratif" << endl;
+    } else {
+        cout << "\n  Algoritma : Binary Search Rekursif" << endl;
+    }
 
     cout << "  Input (n) : " << ukuranInput << endl;
     if (idx == -1) {
@@ -199,9 +222,13 @@ void menuPencarian() {
 void ujiKasus(int kasus) {
     int target = 0;
     bool rata = false;
-    if (kasus == 1) target = dataUrut[(ukuranInput - 1) / 2].nilai;
-    else if (kasus == 2) rata = true;
-    else target = 101;
+    if (kasus == 1) {
+        target = dataUrut[(ukuranInput - 1) / 2].nilai;
+    } else if (kasus == 2) {
+        rata = true;
+    } else {
+        target = 101;
+    }
 
     double it = ukurWaktu(1, target, rata);
     double rk = ukurWaktu(2, target, rata);
@@ -301,7 +328,7 @@ int main() {
             cin >> pilih;
         }
 
-         if (pilih == 0) break;
+        if (pilih == 0) break;
         else if (pilih == 1) menuAturInput();
         else if (pilih == 2) menuPencarian();
         else if (pilih == 3) menuUjiRunningTime();
