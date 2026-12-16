@@ -7,7 +7,7 @@
 using namespace std;
 using namespace std::chrono;
 
-const int MAKS_N = 10000;
+int maksN = 1000;
 const int REPETISI = 1000;
 const int PUTARAN = 2;
 const string FILE_HASIL = "hasil_running_time.csv";
@@ -90,7 +90,7 @@ bool lebihKecil(const Siswa& a, const Siswa& b) {
 void buatData(int n) {
     dataUrut.clear();
     for (int i = 0; i < n; i++) {
-        Siswa s = dasar[i % dasar.size()];
+        Siswa s = dasar[i];
         s.id = i + 1;
         dataUrut.push_back(s);
     }
@@ -143,10 +143,10 @@ string namaKasus(int k) {
 
 void menuAturInput() {
     int n;
-    cout << "\n  Masukkan ukuran input n (1 - " << MAKS_N << "): ";
+    cout << "\n  Masukkan ukuran input n (1 - " << maksN << "): ";
     cin >> n;
-    while (n < 1 || n > MAKS_N) {
-        cout << "  Input tidak valid (1 - " << MAKS_N << "): ";
+    while (n < 1 || n > maksN) {
+        cout << "  Input tidak valid (1 - " << maksN << "): ";
         cin >> n;
     }
     buatData(n);
@@ -272,7 +272,9 @@ int main() {
         cout << "  Taruh file dataset di folder yang sama dengan program ini." << endl;
         return 1;
     }
-    cout << "  Dataset terbaca: " << dasar.size() << " baris (diulang jika n lebih besar)." << endl;
+    maksN = dasar.size();
+    ukuranInput = maksN;
+    cout << "  Dataset terbaca: " << dasar.size() << " baris." << endl;
     buatData(ukuranInput);
 
     while (true) {
