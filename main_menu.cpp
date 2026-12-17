@@ -187,10 +187,10 @@ void menuPencarian() {
         cin >> algo;
     }
 
-    cout << "  Nilai akhir yang dicari (0 - 1000): ";
+    cout << "  Nilai akhir yang dicari (0 - 100): ";
     cin >> target;
     while (target < 0 || target > 1000) {
-        cout << "  Input tidak valid (0 - 1000): ";
+        cout << "  Input tidak valid (0 - 100): ";
         cin >> target;
     }
 
