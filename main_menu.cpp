@@ -280,7 +280,12 @@ void menuTabel() {
     cout << "Rek/Iter" << endl;
     cout << "  " << string(74, '-') << endl;
     for (size_t i = 0; i < hasil.size(); i++) {
-        double rasio = hasil[i].iter > 0 ? hasil[i].rek / hasil[i].iter : 0;
+        double rasio;
+        if (hasil[i].iter > 0){
+            rasio = hasil[i].rek / hasil[i].iter;
+        } else {
+            rasio = 0;
+        }
         cout << "  ";
         cout.width(5); cout << i + 1;
         cout.width(15); cout << namaKasus(hasil[i].kasus);
